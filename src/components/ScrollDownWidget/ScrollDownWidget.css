@@ -1,0 +1,62 @@
+.scroll-down-container {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    z-index: 10;
+    opacity: 0.8;
+    transition: opacity 0.3s ease;
+}
+
+.scroll-down-container:hover {
+    opacity: 1;
+}
+
+.mouse {
+    width: 30px;
+    height: 50px;
+    border: 2px solid var(--accent-color, #fff);
+    border-radius: 20px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    box-shadow: 0 0 10px rgba(186, 201, 100, 0.2);
+    /* Subtle glow matching accent */
+}
+
+.wheel {
+    width: 4px;
+    height: 8px;
+    background-color: var(--accent-color, #fff);
+    border-radius: 2px;
+    position: absolute;
+    top: 10px;
+    animation: scrollWheel 1.5s infinite;
+}
+
+.scroll-text {
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    font-weight: 600;
+    color: var(--accent-color, #fff);
+    text-transform: uppercase;
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes scrollWheel {
+    0% {
+        top: 10px;
+        opacity: 1;
+        height: 8px;
+    }
+
+    100% {
+        top: 30px;
+        opacity: 0;
+        height: 4px;
+    }
+}

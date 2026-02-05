@@ -1,0 +1,141 @@
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    transition: all 0.4s ease;
+    padding: 0 2rem;
+    background: rgba(10, 10, 10, 0.2);
+    /* Slight background initially */
+    backdrop-filter: blur(10px);
+    /* Slight blur initially */
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+.navbar.scrolled {
+    background: rgba(10, 10, 10, 0.3);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    height: 70px;
+}
+
+.nav-container {
+    width: 100%;
+    max-width: 1440px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.desktop-menu {
+    display: flex;
+    list-style: none;
+    gap: 3rem;
+}
+
+.desktop-menu li {
+    position: relative;
+}
+
+.desktop-menu li a {
+    font-size: 1rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--secondary-text);
+    transition: color 0.3s ease;
+}
+
+.desktop-menu li.active a,
+.desktop-menu li a:hover {
+    color: var(--text-color);
+}
+
+.desktop-menu li::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--accent-color);
+    transition: width 0.3s ease;
+}
+
+.desktop-menu li.active::after,
+.desktop-menu li:hover::after {
+    width: 100%;
+}
+
+/* Mobile Menu Button */
+.menuBox {
+    display: none;
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1001;
+    background: transparent;
+    border: none;
+    color: var(--text-color);
+    cursor: pointer;
+}
+
+.menuIcon {
+    font-size: 2rem !important;
+}
+
+/* Sidebar */
+.sideBar {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        display: none;
+        /* Hide desktop navbar on mobile */
+    }
+
+    .menuBox {
+        display: block;
+    }
+
+    .sideBar {
+        display: block;
+    }
+
+    .sideBarListContainer {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 100%;
+        height: 100vh;
+        background-color: var(--bg-color);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        list-style: none;
+        gap: 2rem;
+        transition: right 0.4s ease-in-out;
+        z-index: 1000;
+    }
+
+    .sideBarListContainer.display {
+        right: 0;
+    }
+
+    .sideBarListContainer li a {
+        font-size: 2rem;
+        color: var(--text-color);
+        text-transform: uppercase;
+        font-weight: 700;
+    }
+}

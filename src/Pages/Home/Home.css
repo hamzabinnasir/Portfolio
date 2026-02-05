@@ -1,0 +1,131 @@
+.heroSection {
+    height: 100vh;
+    width: 100%;
+    background-color: #141414;
+    display: flex;
+    position: relative;
+    overflow: hidden;
+    color: #BCBCBC;
+    padding-top: 0;
+    /* Ensure no top padding */
+    margin-top: 0;
+    /* Ensure no top margin */
+}
+
+.heroOverlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background-image: linear-gradient(rgb(19, 19, 19), rgba(255, 255, 0, 0), rgb(19, 19, 19));
+    pointer-events: none;
+    z-index: 2;
+}
+
+.heroLeft {
+    padding-left: 10%;
+    flex: 1.5;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    z-index: 3;
+}
+
+.heroLeft h1 {
+    font-size: 5vw;
+    overflow: hidden;
+    line-height: 1;
+    margin-bottom: 10px;
+    color: #fff;
+}
+
+.heroLeft .char {
+    display: inline-block;
+}
+
+.heroLeft p {
+    font-size: 14px;
+    margin-top: 20px;
+    line-height: 1.6;
+    max-width: 80%;
+}
+
+.arrowDiv {
+    margin-top: 30px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.heroRight {
+    flex: 2;
+    display: flex;
+    gap: 30px;
+    padding-top: 10vh;
+    /* Start slightly lower */
+    z-index: 1;
+}
+
+.heroLine {
+    height: 100vh;
+    overflow: hidden;
+}
+
+.heroColumn {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    /* Initial positions handled by GSAP */
+}
+
+.heroColumn2 {
+    margin-top: -100vh;
+    /* Offset for parallax effect */
+}
+
+.heroColumn img {
+    width: 250px;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 8px;
+    opacity: 0.8;
+    transition: opacity 0.3s ease;
+}
+
+.heroColumn img:hover {
+    opacity: 1;
+}
+
+@media (max-width: 768px) {
+    .heroSection {
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .heroLeft {
+        padding: 100px 20px 50px;
+        flex: unset;
+    }
+
+    .heroLeft h1 {
+        font-size: 12vw;
+    }
+
+    .heroRight {
+        padding: 0 20px 50px;
+        flex: unset;
+        height: 60vh;
+        overflow: hidden;
+    }
+
+    .heroColumn img {
+        width: 45vw;
+        height: 60vw;
+    }
+}

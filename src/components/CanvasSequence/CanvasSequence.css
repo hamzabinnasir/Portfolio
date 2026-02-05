@@ -1,0 +1,218 @@
+@font-face {
+    font-family: Font1;
+    src: url(../../assets/fonts/cardinalfruitweb-italic.ttf);
+}
+
+@font-face {
+    font-family: Font2;
+    src: url(../../assets/fonts/cardinalfruitweb-regular.ttf);
+}
+
+@font-face {
+    font-family: Font3;
+    src: url(../../assets/fonts/FoundersGroteskCondensed-Bold.ttf);
+}
+
+
+#canvas-sequence-container {
+    height: 100vh;
+    /* Viewport height for pinning */
+    width: 100%;
+    position: relative;
+    background-color: #000;
+}
+
+#canvas-sequence-container canvas {
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    display: block;
+    /* Ensure it's not hidden */
+    z-index: 10;
+    /* Bring to front */
+}
+
+.canvas-text-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: #fff;
+    z-index: 20;
+    /* Above canvas */
+    width: 80%;
+    max-width: 800px;
+    pointer-events: none;
+    /* Let clicks pass through if needed */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Base style for big glowy text (Heading and Subtext) */
+.canvas-text-overlay h1,
+.canvas-text-overlay h2 {
+    font-size: 6rem;
+    font-family: Font3, sans-serif;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    color: rgb(186, 201, 100);
+    text-shadow: 0 0 20px rgba(186, 201, 100, 0.8), 0 0 40px rgba(186, 201, 100, 0.4);
+    line-height: 1.1;
+    min-height: 1.1em;
+    /* Prevent layout shift */
+}
+
+/* Ensure h2 (subtext) looks exactly like h1 */
+.canvas-text-overlay h2 {
+    margin-top: 1rem;
+    /* Optional: slightly smaller or same? User said "Same fontSize". */
+}
+
+.canvas-text-overlay .about-me-text {
+    margin-top: 2rem;
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+    color: var(--accent-color);
+}
+
+@media (max-width: 768px) {
+
+    .canvas-text-overlay h1,
+    .canvas-text-overlay h2 {
+        font-size: 2.5rem;
+    }
+
+    .canvas-text-overlay .about-me-text {
+        font-size: 1rem;
+        margin-top: 1rem;
+        width: 90%;
+    }
+}
+
+/* SVG Reveal Effect */
+.svg-reveal-container {
+    height: 100vh;
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 25;
+    /* Between Canvas (10/20) and Opener (30) */
+    opacity: 0;
+    /* Hidden initially */
+    background-color: #0a0a0a;
+    pointer-events: none;
+    /* Allow scroll through initially */
+}
+
+.svg1,
+.svg2 {
+    height: 100%;
+    width: 100vw;
+    mask-image: url(../../assets/images/blob.svg);
+    -webkit-mask-image: url(../../assets/images/blob.svg);
+    mask-repeat: no-repeat;
+    -webkit-mask-repeat: no-repeat;
+    mask-position: center;
+    -webkit-mask-position: center;
+    mask-size: 0%;
+    -webkit-mask-size: 0%;
+    /* Transition handled by GSAP */
+}
+
+.img {
+    height: 100%;
+    width: 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 130%;
+}
+
+.img1 {
+    background-color: #111;
+}
+
+.img2 {
+    top: 0;
+    left: 0;
+    z-index: 30;
+    overflow: hidden;
+    background-color: #fff;
+}
+
+.opener-head {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-transform: uppercase;
+    font-size: 27vw;
+    color: #222;
+    font-family: Font3;
+    margin: 0;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.opener-top,
+.opener-bottom {
+    height: 50vh;
+    width: 100%;
+    position: absolute;
+    overflow: hidden;
+    background-color: #fff;
+    z-index: 2;
+}
+
+.opener-top {
+    top: 0;
+}
+
+.opener-bottom {
+    bottom: 0;
+}
+
+.opener-top .opener-head {
+    top: 100%;
+}
+
+.opener-bottom .opener-head {
+    top: 0%;
+}
+
+.opener-center {
+    height: 100vh;
+    width: 100%;
+    background-color: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+
+.opener-center h1,
+.opener-center h1 span {
+    color: #fff;
+    font-size: 4vw;
+    text-align: center;
+    font-weight: 100;
+}
+
+.opener-center h1 {
+    font-family: Font2;
+}
+
+.opener-center h1 span {
+    font-family: Font1;
+}

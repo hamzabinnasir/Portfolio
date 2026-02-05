@@ -1,0 +1,151 @@
+/* Resume Box */
+.resumeBox {
+    background-color: #222;
+    margin-top: 30px;
+    padding: 40px;
+    border-radius: 10px;
+    position: relative;
+    font-family: Mondo;
+    overflow: hidden;
+    transition: background-color 0.3s ease;
+}
+
+/* Glow Effect */
+.resumeBox::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(800px circle at var(--x) var(--y),
+            rgba(186, 201, 100, 0.15),
+            transparent 40%);
+    z-index: 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.resumeBox:hover::before {
+    opacity: 1;
+}
+
+/* Ensure content stays above glow */
+.resumeBox>* {
+    position: relative;
+    z-index: 1;
+}
+
+.resumeBox span {
+    font-size: 12px;
+    font-weight: bolder;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    font-family: "Poppins", sans-serif;
+}
+
+.resumeBox h4 {
+    font-size: 20px;
+    font-weight: 200;
+    color: rgb(186, 201, 100);
+    margin-top: 15px;
+}
+
+.resumeSimpleP {
+    margin-top: 15px;
+    line-height: 27.2px;
+    font-size: 16px;
+    font-weight: 300;
+}
+
+.uni {
+    margin-top: 25px;
+}
+
+/* Resume Box */
+.resumeBox {
+    background-color: #222;
+    margin-top: 30px;
+    padding: 40px;
+    border-radius: 10px;
+    position: relative;
+    font-family: Mondo;
+    overflow: hidden;
+    transition: background-color 0.3s ease;
+}
+
+/* Glow Effect */
+.resumeBox::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(800px circle at var(--x) var(--y),
+            rgba(186, 201, 100, 0.15),
+            transparent 40%);
+    z-index: 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.resumeBox:hover::before {
+    opacity: 1;
+}
+
+/* Ensure content stays above glow */
+.resumeBox>* {
+    position: relative;
+    z-index: 1;
+}
+
+.resumeBox span {
+    font-size: 12px;
+    font-weight: bolder;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    font-family: "Poppins", sans-serif;
+}
+
+.resumeBox h4 {
+    font-size: 20px;
+    font-weight: 200;
+    color: rgb(186, 201, 100);
+    margin-top: 15px;
+}
+
+.resumeSimpleP {
+    margin-top: 15px;
+    line-height: 27.2px;
+    font-size: 16px;
+    font-weight: 300;
+}
+
+.uni {
+    margin-top: 25px;
+}
+
+.resumeIcon {
+    font-size: 13px !important;
+}
+
+.resumeCol1,
+.resumeCol2 {
+    flex: 2;
+}
+
+@media (max-width: 768px) {
+    .resumeBox {
+        padding: 20px;
+        margin-top: 20px;
+    }
+
+    .resumeBox h4 {
+        font-size: 18px;
+    }
+}

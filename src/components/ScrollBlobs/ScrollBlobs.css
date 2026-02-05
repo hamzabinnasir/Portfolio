@@ -1,0 +1,93 @@
+#scroll-blobs-section {
+    height: 100vh;
+    width: 100%;
+    background-color: #0a0a0a;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.blob-content {
+    text-align: center;
+    z-index: 2;
+    color: #fff;
+}
+
+.blob-content h2 {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    font-family: var(--font-display, sans-serif);
+}
+
+.blob-content p {
+    font-size: 1.5rem;
+    color: var(--secondary-text);
+}
+
+.floating-blob {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    overflow: hidden;
+    opacity: 0.6;
+    filter: blur(2px);
+    z-index: 1;
+}
+
+.blob1 {
+    top: 80%;
+    left: 10%;
+}
+
+.blob2 {
+    top: 90%;
+    right: 15%;
+    width: 200px;
+    height: 200px;
+}
+
+.blob3 {
+    top: 70%;
+    left: 50%;
+    width: 100px;
+    height: 100px;
+}
+
+.floating-blob img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@media (max-width: 768px) {
+    .blob-content h2 {
+        font-size: 2.5rem;
+    }
+
+    .blob-content p {
+        font-size: 1rem;
+    }
+
+    .blob1 {
+        width: 100px;
+        height: 100px;
+        top: 75%;
+        left: 5%;
+    }
+
+    .blob2 {
+        width: 120px;
+        height: 120px;
+        top: 85%;
+        right: 5%;
+    }
+
+    .blob3 {
+        width: 80px;
+        height: 80px;
+        top: 65%;
+    }
+}

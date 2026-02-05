@@ -1,0 +1,43 @@
+#svg-reveal-main {
+    height: 100vh;
+    width: 100%;
+    background-color: #0a0a0a;
+    /* Matte Black */
+}
+
+.svg1,
+.svg2 {
+    height: 100%;
+    width: 100vw;
+    mask-image: url(../../assets/images/blob.svg);
+    /* Ensure this path is correct */
+    -webkit-mask-image: url(../../assets/images/blob.svg);
+    mask-repeat: no-repeat;
+    -webkit-mask-repeat: no-repeat;
+    mask-position: center;
+    -webkit-mask-position: center;
+    mask-size: 0%;
+    -webkit-mask-size: 0%;
+    transition: all cubic-bezier(0.19, 1, 0.22, 1) 1s;
+}
+
+.img {
+    height: 100%;
+    width: 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 130%;
+    transition: all cubic-bezier(0.19, 1, 0.22, 1) 1s;
+}
+
+.img1 {
+    background-image: url(../../assets/images/agency1.png);
+    background-color: #111;
+    /* Fallback */
+}
+
+.img2 {
+    background-image: url(../../assets/images/backend1.jpg);
+    background-color: #222;
+    /* Fallback */
+}
